@@ -1,0 +1,13 @@
+{
+  "name": "نظام إدارة المحل السحابي",
+  "short_name": "إدارة المحل",
+  "description": "إدارة المبيعات والمخزون وحسابات الزبائن والمورد مع دعم العمل بدون إنترنت",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "orientation": "portrait",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f172a"
+}
