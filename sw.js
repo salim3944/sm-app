@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sm-app-offline-v2';
+const CACHE_NAME = 'sm-app-offline-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -6,8 +6,8 @@ const CORE_ASSETS = [
 ];
 const CDN_ASSETS = [
   'https://cdn.tailwindcss.com/3.4.17',
-  'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
-  'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js'
+  'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js',
+  'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -54,7 +54,6 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = req.url;
 
-  // لا تتدخل أبداً في طلبات Firebase أو الطلبات غير GET
   if (
     req.method !== 'GET' ||
     url.includes('firebaseio.com') ||
@@ -64,7 +63,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // عند فتح الصفحة الرئيسية: حاول جلب أحدث نسخة خلال 4 ثوانٍ، وإلا افتح النسخة المخزنة فوراً
   if (req.mode === 'navigate') {
     event.respondWith(
       fetchWithTimeout(req, 4000)
@@ -82,7 +80,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // مكتبات التصميم والرسوم الخارجية: افتحها فوراً من الكاش (Cache-First) لضمان سرعة الفتح بدون نت
   const isCdn =
     url.includes('cdn.tailwindcss.com') ||
     url.includes('cdn.jsdelivr.net') ||
@@ -106,7 +103,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // باقي ملفات التطبيق: شبكة أولاً مع نسخة احتياطية من الكاش
   event.respondWith(
     fetch(req)
       .then((res) => {
